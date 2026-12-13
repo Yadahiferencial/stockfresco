@@ -1,18 +1,28 @@
+{% load static %}
 <!DOCTYPE html>
-<html lang= "en">
+<html lang="en">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<tittle>StockFresco</tittle>
-	
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StockFresco</title>
+  <!-- Here I connect the stylesheet from the static files -->
+  <link rel="stylesheet" href="{% static 'inventory/styles.css' %}">
 </head>
 <body>
-	<h1>StockFresco</h1>
-	<h2>Products</h2>
-	<ul class="products">
-		{% for product in products %}
-			<li>{{ product.name }} ({{ product.quantity }})</li>
-		{% endfor %}
-	</ul>
+  <!-- Here goes the header: logo and title -->
+  <header>
+    <img src="{% static 'inventory/logo.png' %}" alt="StockFresco logo">
+    <h1>StockFresco</h1>
+  </header>
+
+  <!-- Here goes the main content: the product cards -->
+  <main>
+    <h2>Products</h2>
+    <ul class="products">
+      {% for product in products %}
+        <li>{{ product.name }} ({{ product.quantity }})</li>
+      {% endfor %}
+    </ul>
+  </main>
 </body>
 </html>

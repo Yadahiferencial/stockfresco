@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang= "en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<tittle>StockFresco</tittle>
+	
+</head>
+<body>
+	<h1>StockFresco</h1>
+	<h2>Products</h2>
+	<ul class="products">
+		{% for product in products %}
+			<li>{{ product.name }} ({{ product.quantity }})</li>
+		{% endfor %}
+	</ul>
+</body>
+</html>

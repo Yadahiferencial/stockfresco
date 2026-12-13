@@ -1,3 +1,4 @@
+from django.shortcuts import render
 from datetime import datetime
 from django.http import HttpResponse
 from inventory.models import Product
@@ -17,9 +18,6 @@ def receive(request):
 def product_list(request):
 	#here i ask the db for all the products
 	products = Product.objects.all()
-	#here i  collect the names in a list
-	names = []
-	for product in products:
-		names.append(product.name)
-	#here i join the names into one text, separated by commas
-	return HttpResponse("Products: " + ", ".join(names))
+	#here i  fill the template with the productss and send the HTML
+	return render(request, "inventory/product_list.html", {"products": products})
+

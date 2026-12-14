@@ -75,11 +75,14 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        # Here I tell Django to use PostgreSQL
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'stockfresco',
+        'USER': 'yadahiferencial',
+        # Here an empty HOST means: connect through the local socket, where Postgres trusts my Linux user
+        'HOST': '',
     }
 }
-
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators

@@ -22,7 +22,15 @@
       {% for product in products %}
         <li>{{ product.name }} ({{ product.quantity }})</li>
       {% endfor %}
+	<li> cherries (4)</li>
     </ul>
+    <h2>Add product</h2>
+    <form method="post">
+        {% csrf_token %}
+	<label for="name">Product name</label>
+	<input id="name" name="product" type="text" required>
+	<button type="submit">Add</button>
+    </form>
   </main>
 </body>
 </html>

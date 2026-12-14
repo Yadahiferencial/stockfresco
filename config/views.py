@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from datetime import datetime
 from django.http import HttpResponse
 from inventory.models import Product
@@ -16,6 +16,11 @@ def receive(request):
 
 #here i show all the products saved in the database
 def product_list(request):
+	if request.method == "POST":
+		name = request.POST.get("product", "").strip()
+		if name:
+			Product.objects.create(name=name)
+		return redirect("/products/")
 	#here i ask the db for all the products
 	products = Product.objects.all()
 	#here i  fill the template with the productss and send the HTML

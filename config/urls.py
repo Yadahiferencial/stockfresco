@@ -10,5 +10,7 @@ urlpatterns = [
     path('receive/', views.receive),
     #here i say /products/ is answered by product_list
     path('products/', views.product_list),
+    path('products/<int:product_id>/update/', views.product_update),
+    path('products/<int:product_id>/delete/', views.product_delete),
 ]
 

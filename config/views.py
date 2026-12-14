@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from datetime import datetime
 from django.http import HttpResponse
 from inventory.models import Product
@@ -26,3 +26,17 @@ def product_list(request):
 	#here i  fill the template with the productss and send the HTML
 	return render(request, "inventory/product_list.html", {"products": products})
 
+def product_update(request, product_id):
+	if request.method == "POST":
+		product = get_object_or_404(Product, id=product_id)
+		quantity = request.POST.get("quantity", "")
+		if quantity.isdigit():
+			product.quantity = int(quantity)
+			product.save()
+	return redirect("/products/")
+
+def product_delete(request, product_id):
+	if request.method == "POST":
+		product = get_object_or_404(Product, id=product_id)
+		product.delete()
+	return redirect("/products/")

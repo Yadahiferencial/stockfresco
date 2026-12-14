@@ -18,11 +18,25 @@
   <!-- Here goes the main content: the product cards -->
   <main>
     <h2>Products</h2>
-    <ul class="products">
+        <ul class="products">
       {% for product in products %}
-        <li>{{ product.name }} ({{ product.quantity }})</li>
+        <li>
+          <strong>{{ product.name }}</strong>
+
+          <!-- Here I change the quantity of this product -->
+          <form method="post" action="/products/{{ product.id }}/update/">
+            {% csrf_token %}
+            <input name="quantity" type="number" min="0" value="{{ product.quantity }}" aria-label="Quantity of {{ product.name }}">
+            <button type="submit">Save</button>
+          </form>
+
+          <!-- Here I delete this product -->
+          <form method="post" action="/products/{{ product.id }}/delete/">
+            {% csrf_token %}
+            <button type="submit">Delete</button>
+          </form>
+        </li>
       {% endfor %}
-	<li> cherries (4)</li>
     </ul>
     <h2>Add product</h2>
     <form method="post">

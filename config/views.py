@@ -18,7 +18,7 @@ def receive(request):
 #here i show all the products saved in the database
 def product_list(request):
 	if request.method == "POST":
-		if not request.user.id_authenticated:
+		if not request.user.is_authenticated:
 			return redirect("/accounts/login/")
 		name = request.POST.get("product", "").strip()
 	if request.method == "POST":

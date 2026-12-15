@@ -1,6 +1,6 @@
 # StockFresco
 
-Inventory web app for a produce store, built with Django and PostgreSQL while learning web development.
+StockFresco is an inventory web app for a produce store. I built it while learning web development, drawing on my experience working as a cashier, where tracking stock by hand was slow and error-prone. Anyone can see the product list; logged-in staff can add, update and delete products.
 
 ## Features
 

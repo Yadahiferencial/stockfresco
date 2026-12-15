@@ -1,3 +1,4 @@
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect, get_object_or_404
 from datetime import datetime
 from django.http import HttpResponse
@@ -17,6 +18,10 @@ def receive(request):
 #here i show all the products saved in the database
 def product_list(request):
 	if request.method == "POST":
+		if not request.user.id_authenticated:
+			return redirect("/accounts/login/")
+		name = request.POST.get("product", "").strip()
+	if request.method == "POST":
 		name = request.POST.get("product", "").strip()
 		if name:
 			Product.objects.create(name=name)
@@ -26,6 +31,7 @@ def product_list(request):
 	#here i  fill the template with the productss and send the HTML
 	return render(request, "inventory/product_list.html", {"products": products})
 
+@login_required
 def product_update(request, product_id):
 	if request.method == "POST":
 		product = get_object_or_404(Product, id=product_id)
@@ -35,6 +41,7 @@ def product_update(request, product_id):
 			product.save()
 	return redirect("/products/")
 
+@login_required
 def product_delete(request, product_id):
 	if request.method == "POST":
 		product = get_object_or_404(Product, id=product_id)

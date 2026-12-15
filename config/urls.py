@@ -1,5 +1,5 @@
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
 from . import views
 
 urlpatterns = [
@@ -12,5 +12,6 @@ urlpatterns = [
     path('products/', views.product_list),
     path('products/<int:product_id>/update/', views.product_update),
     path('products/<int:product_id>/delete/', views.product_delete),
+    path('accounts/', include('django.contrib.auth.urls')),
 ]
 

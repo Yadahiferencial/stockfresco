@@ -21,7 +21,7 @@ StockFresco is an inventory web app for a produce store. I built it while learni
 1. Clone the repository and create the virtual environment:
 
    ```bash
-   git clone git@github.com:yadahiferencial/stockfresco.git
+   git clone https://github.com/Yadahiferencial/stockfresco.git
    cd stockfresco
    python3 -m venv .venv
    source .venv/bin/activate

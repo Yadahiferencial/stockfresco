@@ -1,66 +1,37 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>StockFresco</title>
-  <!-- Here I connect the stylesheet from the static files -->
-  <link rel="stylesheet" href="{% static 'inventory/styles.css' %}">
-</head>
-<body>
-  <!-- Here goes the header: logo and title -->
-  <header>
-    <img src="{% static 'inventory/logo.png' %}" alt="StockFresco logo">
-    <h1>StockFresco</h1>
-    <!-- Here I show who is logged in, or a link to log in -->
-    {% if user.is_authenticated %}
-      <p>Hello, {{ user.username }}</p>
-      <form method="post" action="/accounts/logout/">
-        {% csrf_token %}
-        <button type="submit">Log out</button>
-      </form>
-    {% else %}
-      <a href="/accounts/login/">Log in</a>
-    {% endif %}
-  </header>
-
-  <!-- Here goes the main content: the product cards -->
-  <main>
-    <h2>Products</h2>
-        <ul class="products">
-      {% for product in products %}
-        <li>
-          <strong>{{ product.name }}</strong>
-
-          <!-- Here I change the quantity of this product -->
-	 {% if user.is_authenticated%} 
+{% extends "inventory/base.html" %}
+{% block title %}Products · StockFresco{% endblock %}
+{% block content %}
+  <h2>Products</h2>
+  <ul class="products">
+    {% for product in products %}
+      <li>
+        <strong>{{ product.name }}</strong>
+        <!-- Here only logged-in users see the edit and delete buttons -->
+        {% if user.is_authenticated %}
           <form method="post" action="/products/{{ product.id }}/update/">
             {% csrf_token %}
             <input name="quantity" type="number" min="0" value="{{ product.quantity }}" aria-label="Quantity of {{ product.name }}">
             <button type="submit">Save</button>
           </form>
-
-          <!-- Here I delete this product -->
-            <form method="post" action="/products/{{ product.id }}/delete/">
+          <form method="post" action="/products/{{ product.id }}/delete/">
             {% csrf_token %}
             <button type="submit">Delete</button>
           </form>
-	 {% else %}
-            <p>Quantity: {{ product.quantity }}</p>
-          {% endif %}
-        </li>
-      {% endfor %}
-    </ul>
-    {% if user.is_authenticated %}
-      <h2>Add product</h2>
-      <form method="post">
-        {% csrf_token %}
-        <label for="name">Product name</label>
-        <input id="name" name="product" type="text" required>
-        <button type="submit">Add</button>
-      </form>
-    {% endif %}
-  </main>
-</body>
-</html>
+        {% else %}
+          <p>Quantity: {{ product.quantity }}</p>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+
+  <!-- Here only logged-in users see the form to add a product -->
+  {% if user.is_authenticated %}
+    <h2>Add product</h2>
+    <form method="post">
+      {% csrf_token %}
+      <label for="name">Product name</label>
+      <input id="name" name="product" type="text" required>
+      <button type="submit">Add</button>
+    </form>
+  {% endif %}
+{% endblock %}

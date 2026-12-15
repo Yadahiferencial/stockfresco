@@ -1,20 +1,13 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width", initial-scale=1>
-	<tittle>Log in - StockFresco</tittle>  
-	<link  rel="stylesheet" href="{% static 'inventory/styles.css' %}">
-</head>
-<body>
-	<main>
-		<h1>Log in</h1>
-		<form method= "post">
-			{% csrf_token %}
-			{{ form.as_p }}
-			<button type="submit">Log in</button>
-		</form>
-	</main>
-</body>
-</html>
+{% extends "inventory/base.html" %}
+
+{% block title %}Log in · StockFresco{% endblock %}
+
+{% block content %}
+  <h2>Log in</h2>
+  <!-- Here goes the login form; Django builds the fields for me -->
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Log in</button>
+  </form>
+{% endblock %}

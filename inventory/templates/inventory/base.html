@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Here each page can put its own title; StockFresco is the default -->
+  <title>{% block title %}StockFresco{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'inventory/styles.css' %}">
+</head>
+<body>
+  <!-- Here goes the header that every page shares -->
+  <header>
+    <img src="{% static 'inventory/logo.png' %}" alt="StockFresco logo">
+    <h1>StockFresco</h1>
+    {% if user.is_authenticated %}
+      <p>Hello, {{ user.username }}</p>
+      <form method="post" action="/accounts/logout/">
+        {% csrf_token %}
+        <button type="submit">Log out</button>
+      </form>
+    {% else %}
+      <a href="/accounts/login/">Log in</a>
+    {% endif %}
+  </header>
+
+  <!-- Here each page puts its own content -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <!-- Here goes the footer that every page shares -->
+  <footer>
+    <p>StockFresco · Envigado</p>
+  </footer>
+</body>
+</html>

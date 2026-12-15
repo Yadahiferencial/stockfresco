@@ -31,6 +31,7 @@ StockFresco is an inventory web app for a produce store. I built it while learni
 2. Create a PostgreSQL database owned by your Linux user:
 
    ```bash
+   sudo apt install -y postgresql
    sudo service postgresql start
    sudo -u postgres createuser $(whoami)
    sudo -u postgres createdb -O $(whoami) stockfresco
